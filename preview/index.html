@@ -1,0 +1,390 @@
+<title>IASD Peterborough</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Layout: one continuous flowing scroll — curved bands, offset photo blobs, no boxed grid. */
+:root{
+  /* PALETA PROVISÓRIA — trocar pelas cores do Instagram */
+  --ink:#10233f;        /* azul profundo */
+  --sea:#1d4e89;        /* azul principal */
+  --sky:#6fa8dc;        /* azul claro */
+  --glow:#f2b84b;       /* dourado / luz */
+  --paper:#f6f8fb;      /* fundo */
+  --card:#ffffff;
+  --muted:#51627a;
+  --line:#dbe3ee;
+  --on-dark:#eef3fa;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Manrope", "Segoe UI", system-ui, sans-serif;
+  --r-blob:58% 42% 47% 53% / 52% 46% 54% 48%;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ink:#e6eef9;--sea:#8dbbf0;--sky:#4f86c6;--glow:#f5c46a;--paper:#0b1626;--card:#122238;--muted:#a3b4cb;--line:#22344d;--on-dark:#eef3fa;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ink:#e6eef9;--sea:#8dbbf0;--sky:#4f86c6;--glow:#f5c46a;--paper:#0b1626;--card:#122238;--muted:#a3b4cb;--line:#22344d;--on-dark:#eef3fa;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sea)}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.6em;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;transition:transform .25s ease, box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.btn-glow{background:var(--glow);color:#1a1405;box-shadow:0 10px 30px -10px var(--glow)}
+.btn-ghost{background:transparent;color:var(--on-dark);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.btn-ink{background:var(--sea);color:var(--paper)}
+
+/* NAV */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#0d1d33}
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:9;transition:background .3s}
+.nav.scrolled{background:rgba(13,29,51,.86);backdrop-filter:blur(12px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:14px;gap:16px}
+.logo{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:1.05rem}
+.logo svg{width:34px;height:34px}
+.nav-links{display:flex;gap:1.6rem;align-items:center;color:#dfe8f5;font-size:.92rem;font-weight:500}
+.nav-links a{text-decoration:none;opacity:.85}.nav-links a:hover{opacity:1}
+.lang{display:flex;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);overflow:hidden}
+.lang button{background:none;border:0;color:#fff;font:inherit;font-size:.78rem;font-weight:700;padding:.35em .8em;cursor:pointer;opacity:.6}
+.lang button[aria-pressed="true"]{background:rgba(255,255,255,.18);opacity:1}
+@media (max-width:860px){.nav-links .hide-sm{display:none}}
+
+/* HERO */
+.hero{position:relative;color:var(--on-dark);background:
+  radial-gradient(60% 70% at 78% 30%, rgba(242,184,75,.38), transparent 60%),
+  radial-gradient(70% 80% at 10% 90%, rgba(111,168,220,.45), transparent 60%),
+  linear-gradient(160deg,#0d1d33 0%,#173b6a 55%,#1d4e89 100%);
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 120px);padding-bottom:150px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.4rem);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--glow)}
+.hero p.lead{margin-top:1.4rem;font-size:1.18rem;max-width:34ch;color:#d4e0f0}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:2rem}
+.hero .when{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:2.4rem;font-size:.92rem;color:#c9d7ea}
+.hero .when b{color:#fff}
+.hero-art{position:relative;aspect-ratio:1/1.05;max-width:100%}
+.blob{position:absolute;border-radius:var(--r-blob);animation:morph 14s ease-in-out infinite}
+.blob.a{inset:4% 6% 12% 4%;background:linear-gradient(140deg,#2a5d9a,#0f2847);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.blob.b{width:42%;aspect-ratio:1;right:-2%;bottom:0;background:var(--glow);opacity:.9;animation-delay:-5s}
+.photo-ph{position:absolute;inset:4% 6% 12% 4%;border-radius:var(--r-blob);display:grid;place-items:center;text-align:center;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);animation:morph 14s ease-in-out infinite;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 14px,transparent 14px 28px)}
+.photo-ph span{max-width:18ch}
+@keyframes morph{50%{border-radius:42% 58% 55% 45% / 46% 56% 44% 54%}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:120px;display:block}
+.wave path{fill:var(--paper)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:420px;margin:0 auto;width:100%}}
+
+/* QUEM SOMOS */
+section{position:relative}
+.about{padding-block:40px 110px}
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.about h2{font-size:clamp(2rem,4.2vw,3.4rem);margin-top:.6rem}
+.about p{color:var(--muted);margin-top:1.2rem;max-width:56ch}
+.pillars{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.8rem}
+.pill{padding:.5em 1em;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:.88rem;font-weight:600}
+.stack{position:relative;aspect-ratio:1.1/1;max-width:100%}
+.stack .ph{position:absolute;border-radius:28px;display:grid;place-items:center;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center;
+  background:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 16px),var(--card);box-shadow:0 30px 60px -35px rgba(16,35,63,.45)}
+.stack .p1{inset:0 30% 22% 0;border-radius:var(--r-blob)}
+.stack .p2{inset:38% 0 0 42%}
+.stack .quote{position:absolute;left:6%;bottom:2%;max-width:62%;background:var(--sea);color:var(--paper);padding:18px 20px;border-radius:20px 20px 20px 4px;font-family:var(--f-display);font-weight:600;font-size:1.05rem;line-height:1.25}
+.stack .quote small{display:block;font-family:var(--f-body);font-weight:500;font-size:.75rem;opacity:.75;margin-top:6px}
+@media (max-width:860px){.about .wrap{grid-template-columns:1fr}.stack{order:-1}}
+
+/* COMO AJUDAMOS */
+.help{padding-block:110px;background:var(--card);border-radius:64px 64px 0 0}
+.help-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.help-head h2{font-size:clamp(2rem,4.2vw,3.4rem);max-width:16ch;margin-top:.6rem}
+.help-head p{max-width:40ch;color:var(--muted)}
+.flow{margin-top:60px;display:flex;flex-direction:column;gap:18px}
+.row{display:grid;grid-template-columns:110px 1fr auto;gap:28px;align-items:center;padding:28px 8px;border-top:1px solid var(--line);transition:padding .35s ease, background .35s ease;border-radius:24px}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:hover{background:var(--paper);padding-left:24px}
+.row .ico{width:86px;height:86px;border-radius:var(--r-blob);display:grid;place-items:center;animation:morph 12s ease-in-out infinite}
+.row .ico svg{width:38px;height:38px}
+.row h3{font-size:clamp(1.4rem,2.6vw,2rem)}
+.row h3 small{display:block;font-family:var(--f-body);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);margin-bottom:.35rem}
+.row p{color:var(--muted);margin-top:.5rem;max-width:62ch}
+.row .go{white-space:nowrap;font-weight:700;color:var(--sea);text-decoration:none}
+.row .go:hover{text-decoration:underline}
+.c-pray{background:#fdecc8;color:#8a5a00}
+.c-kids{background:#d9eaf9;color:#1d4e89}
+.c-adra{background:#dff1e6;color:#1f6b41}
+.c-asa{background:#f3e3f3;color:#7a2f7a}
+@media (max-width:760px){.row{grid-template-columns:1fr;gap:14px}.row .ico{width:70px;height:70px}}
+
+/* PRIMEIRA VISITA */
+.visit{background:var(--ink);color:var(--paper);padding-block:110px 120px;overflow:hidden}
+.visit .eyebrow{color:var(--glow)}
+.visit h2{font-size:clamp(2rem,4.2vw,3.4rem);max-width:18ch;margin-top:.6rem}
+.visit .intro{max-width:52ch;margin-top:1rem;opacity:.75}
+.steps{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:linear-gradient(90deg,var(--glow),transparent)}
+.step{position:relative;min-width:0}
+.step .t{display:inline-grid;place-items:center;height:56px;padding:0 18px;border-radius:999px;background:var(--glow);color:#1a1405;font-weight:800;font-variant-numeric:tabular-nums;font-family:var(--f-display)}
+.step h3{font-size:1.25rem;margin-top:22px}
+.step p{opacity:.72;margin-top:.5rem;font-size:.95rem}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}.steps::before{display:none}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+.faq{margin-top:70px;display:flex;flex-wrap:wrap;gap:12px}
+.faq span{padding:.55em 1.1em;border-radius:999px;background:rgba(255,255,255,.07);font-size:.9rem}
+.faq b{color:var(--glow);font-weight:700}
+
+/* INSTAGRAM */
+.ig{padding-block:110px 60px}
+.ig-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.ig h2{font-size:clamp(1.8rem,3.6vw,2.8rem);margin-top:.6rem}
+.ig-strip{margin-top:36px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.ig-strip .tile{flex:0 0 clamp(200px,24vw,260px);aspect-ratio:4/5;border-radius:26px;scroll-snap-align:start;display:grid;place-items:end start;padding:16px;color:#fff;font-size:.82rem;font-weight:600}
+.tile:nth-child(1){background:linear-gradient(160deg,#1d4e89,#0d1d33)}
+.tile:nth-child(2){background:linear-gradient(160deg,#f2b84b,#c97a1c)}
+.tile:nth-child(3){background:linear-gradient(160deg,#6fa8dc,#1d4e89)}
+.tile:nth-child(4){background:linear-gradient(160deg,#2f6b4f,#123826)}
+.tile:nth-child(5){background:linear-gradient(160deg,#7a2f7a,#2d0f2d)}
+
+/* PLANEJE */
+.plan{padding-block:60px 120px}
+.plan-card{display:grid;grid-template-columns:1fr 1fr;border-radius:48px;overflow:hidden;background:var(--card);box-shadow:0 40px 80px -50px rgba(16,35,63,.5)}
+.plan-info{padding:56px;background:linear-gradient(160deg,#173b6a,#0d1d33);color:var(--on-dark);display:flex;flex-direction:column;gap:22px}
+.plan-info h2{font-size:clamp(2rem,4vw,3rem)}
+.plan-info dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;margin:0;font-size:.95rem}
+.plan-info dt{color:var(--glow);font-weight:700}
+.plan-info dd{margin:0;color:#d4e0f0}
+.map-ph{margin-top:auto;border-radius:24px;aspect-ratio:16/8;max-width:100%;display:grid;place-items:center;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 22px)}
+form{padding:56px;display:flex;flex-direction:column;gap:16px}
+form h3{font-size:1.6rem}
+form p.sub{color:var(--muted);font-size:.95rem;margin-top:-6px}
+label{font-size:.85rem;font-weight:700;display:flex;flex-direction:column;gap:6px}
+input,select,textarea{font:inherit;font-weight:500;padding:.85em 1em;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{display:none;padding:14px 16px;border-radius:14px;background:#dff1e6;color:#1f6b41;font-weight:600}
+.ok.show{display:block}
+@media (max-width:860px){.plan-card{grid-template-columns:1fr;border-radius:32px}.plan-info,form{padding:32px 22px}.two{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{background:#0b1626;color:#b9c7da;padding-block:64px 40px;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px}
+footer h4{font-family:var(--f-display);color:#fff;margin:0 0 10px;font-size:1rem}
+footer .fine{width:100%;border-top:1px solid #1d2c44;padding-top:20px;font-size:.8rem;opacity:.7}
+
+/* reveal: visible at rest, gentle lift on scroll */
+.rv{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{transform:translateY(24px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv.pre{transform:none}}
+.note{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--glow);color:#1a1405;font-size:.75rem;font-weight:700;padding:.5em .9em;border-radius:999px;box-shadow:0 8px 24px -10px rgba(0,0,0,.5)}
+</style>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="IASD Peterborough">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#f2b84b" stroke-width="2"/><path d="M20 8v24M13 15h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M9 28c4-3 8-3 11 0s7 3 11 0" fill="none" stroke="#6fa8dc" stroke-width="2" stroke-linecap="round"/></svg>
+      IASD Peterborough
+    </a>
+    <nav class="nav-links">
+      <a class="hide-sm" href="#quem" data-i="nav1">Quem somos</a>
+      <a class="hide-sm" href="#ajuda" data-i="nav2">Como ajudamos</a>
+      <a class="hide-sm" href="#visita" data-i="nav3">Primeira visita</a>
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:var(--glow)" data-i="h_eye">Igreja Adventista do Sétimo Dia · Peterborough</p>
+        <h1 data-i="h_title" style="margin-top:1rem">Tem um lugar <em>esperando por você</em> aqui.</h1>
+        <p class="lead" data-i="h_lead">Uma família de fé que ora, serve e caminha junto. Venha como você está, no seu tempo.</p>
+        <div class="ctas">
+          <a class="btn btn-glow" href="#planeje" data-i="h_cta1">Planeje sua visita →</a>
+          <a class="btn btn-ghost" href="#ajuda" data-i="h_cta2">Preciso de oração</a>
+        </div>
+        <div class="when">
+          <span><b data-i="h_sab">Sábado</b> · <span data-i="h_t1">Escola Sabatina 9h30</span></span>
+          <span><b data-i="h_sab2">Sábado</b> · <span data-i="h_t2">Culto 11h00</span></span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="blob a"></div>
+        <div class="blob b"></div>
+        <div class="photo-ph"><span data-i="ph_hero">Foto real do culto / louvor</span></div>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 C240,120 480,10 760,48 C1040,86 1220,20 1440,56 L1440,120 L0,120 Z"/></svg>
+  </section>
+
+  <section class="about" id="quem">
+    <div class="wrap">
+      <div class="stack rv">
+        <div class="ph p1"><span data-i="ph_a1">Foto da comunidade</span></div>
+        <div class="ph p2"><span data-i="ph_a2">Foto do almoço / confraternização</span></div>
+        <div class="quote"><span data-i="q">"Vinde a mim, todos os que estais cansados…"</span><small>Mateus 11:28</small></div>
+      </div>
+      <div class="rv">
+        <p class="eyebrow" data-i="a_eye">Quem somos</p>
+        <h2 data-i="a_title">Gente comum, com uma esperança que não cabe só dentro da igreja.</h2>
+        <p data-i="a_p1">Somos a Igreja Adventista do Sétimo Dia de Peterborough: famílias de vários lugares do mundo que encontraram aqui um lar. Guardamos o sábado como dia de descanso, estudamos a Bíblia juntos e acreditamos que Jesus volta em breve.</p>
+        <p data-i="a_p2">Enquanto isso, a gente arregaça as mangas. Nossa fé aparece em comida na mesa de quem precisa, em crianças aprendendo a servir e em pessoas que nunca oram sozinhas.</p>
+        <div class="pillars">
+          <span class="pill" data-i="p1">Fé bíblica</span>
+          <span class="pill" data-i="p2">Família</span>
+          <span class="pill" data-i="p3">Saúde e bem-estar</span>
+          <span class="pill" data-i="p4">Serviço à cidade</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="help" id="ajuda">
+    <div class="wrap">
+      <div class="help-head rv">
+        <div>
+          <p class="eyebrow" data-i="hp_eye">Como podemos ajudar</p>
+          <h2 data-i="hp_title">Do que você ou sua família precisa hoje?</h2>
+        </div>
+        <p data-i="hp_p">Você não precisa ser membro para receber ajuda. Escolha um caminho e a gente entra em contato.</p>
+      </div>
+      <div class="flow">
+        <article class="row rv">
+          <div class="ico c-pray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1 2-3 4-3 7v6l-3 3h12l-3-3v-6c0-3-2-5-3-7z"/><path d="M12 10v6"/></svg></div>
+          <div><h3><small data-i="r1_tag">Para todos</small><span data-i="r1_t">Pedido de oração</span></h3><p data-i="r1_p">Conte o que está pesando. Um grupo de oração vai orar por você durante a semana, com total discrição.</p></div>
+          <a class="go" href="#planeje" data-i="r1_go">Enviar pedido →</a>
+        </article>
+        <article class="row rv">
+          <div class="ico c-kids"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l7-14 4 8 2-3 5 9z"/><path d="M8 20l2-4 2 4"/></svg></div>
+          <div><h3><small data-i="r2_tag">Crianças e adolescentes</small><span data-i="r2_t">Clube de Desbravadores e Aventureiros</span></h3><p data-i="r2_p">Acampamentos, nós e primeiros socorros, natureza, música e valores. Aventureiros de 4 a 9 anos, Desbravadores de 10 a 15.</p></div>
+          <a class="go" href="#planeje" data-i="r2_go">Inscrever meu filho →</a>
+        </article>
+        <article class="row rv">
+          <div class="ico c-adra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
+          <div><h3><small>ADRA</small><span data-i="r3_t">Ajuda humanitária</span></h3><p data-i="r3_p">A Agência Adventista de Desenvolvimento e Recursos Assistenciais atua em emergências, refugiados e projetos sociais. Você pode receber apoio ou ser voluntário.</p></div>
+          <a class="go" href="#planeje" data-i="r3_go">Quero ajudar →</a>
+        </article>
+        <article class="row rv">
+          <div class="ico c-asa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4z"/><path d="M12 11v9M4 11l2-5h12l2 5"/></svg></div>
+          <div><h3><small>ASA</small><span data-i="r4_t">Ação Solidária Adventista</span></h3><p data-i="r4_p">Cestas básicas, roupas e acolhimento para famílias de Peterborough que estão passando por um momento difícil.</p></div>
+          <a class="go" href="#planeje" data-i="r4_go">Pedir apoio →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visita">
+    <div class="wrap">
+      <p class="eyebrow" data-i="v_eye">Sua primeira visita</p>
+      <h2 data-i="v_title">Sem roteiro, sem cobrança. Só uma manhã de sábado bem vivida.</h2>
+      <p class="intro" data-i="v_intro">Assim costuma ser o seu primeiro sábado com a gente:</p>
+      <div class="steps">
+        <div class="step rv"><span class="t">9:15</span><h3 data-i="s1_t">Chegada</h3><p data-i="s1_p">Alguém da recepção te recebe na porta e mostra onde fica tudo, inclusive a sala das crianças.</p></div>
+        <div class="step rv"><span class="t">9:30</span><h3 data-i="s2_t">Escola Sabatina</h3><p data-i="s2_p">Estudo da Bíblia em pequenos grupos, em clima de conversa. Pode só ouvir.</p></div>
+        <div class="step rv"><span class="t">11:00</span><h3 data-i="s3_t">Culto</h3><p data-i="s3_p">Louvor, oração e uma mensagem prática da Palavra. Dura cerca de uma hora e meia.</p></div>
+        <div class="step rv"><span class="t">12:30</span><h3 data-i="s4_t">Almoço</h3><p data-i="s4_p">Muitos sábados terminam com almoço junto. Você é nosso convidado.</p></div>
+      </div>
+      <div class="faq">
+        <span><b data-i="f1a">Roupa?</b> <span data-i="f1b">Venha como se sentir bem.</span></span>
+        <span><b data-i="f2a">Idioma?</b> <span data-i="f2b">Português e inglês.</span></span>
+        <span><b data-i="f3a">Crianças?</b> <span data-i="f3b">Têm programação própria.</span></span>
+        <span><b data-i="f4a">Estacionamento?</b> <span data-i="f4b">Gratuito no local.</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ig">
+    <div class="wrap">
+      <div class="ig-head rv">
+        <div><p class="eyebrow">@iasd.peterborough</p><h2 data-i="ig_t">Veja como é um sábado com a gente</h2></div>
+        <a class="btn btn-ink" href="https://www.instagram.com/iasd.peterborough/" target="_blank" rel="noopener" data-i="ig_b">Seguir no Instagram</a>
+      </div>
+      <div class="ig-strip">
+        <div class="tile" data-i="t1">Post do Instagram</div>
+        <div class="tile" data-i="t2">Reels do louvor</div>
+        <div class="tile" data-i="t3">Batismo</div>
+        <div class="tile" data-i="t4">Desbravadores</div>
+        <div class="tile" data-i="t5">Ação da ASA</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plan" id="planeje">
+    <div class="wrap">
+      <div class="plan-card rv">
+        <div class="plan-info">
+          <p class="eyebrow" style="color:var(--glow)" data-i="pl_eye">Planeje sua visita</p>
+          <h2 data-i="pl_t">Vamos guardar um lugar para você.</h2>
+          <dl>
+            <dt data-i="pl_d1">Quando</dt><dd data-i="pl_d1v">Todo sábado, a partir das 9h30</dd>
+            <dt data-i="pl_d2">Onde</dt><dd data-i="pl_d2v">[Endereço da igreja], Peterborough</dd>
+            <dt data-i="pl_d3">Contato</dt><dd>[telefone / WhatsApp]</dd>
+          </dl>
+          <div class="map-ph" data-i="ph_map">Mapa + botão "Como chegar"</div>
+        </div>
+        <form id="visitForm" novalidate>
+          <h3 data-i="fm_t">Conte um pouco sobre você</h3>
+          <p class="sub" data-i="fm_s">Respondemos em até 24 horas.</p>
+          <div class="two">
+            <label><span data-i="fm_n">Nome</span><input id="f-name" required autocomplete="name" value="Ana Souza"></label>
+            <label><span data-i="fm_w">WhatsApp ou e-mail</span><input id="f-contact" required autocomplete="email" value="+44 7700 900123"></label>
+          </div>
+          <label><span data-i="fm_r">Como podemos te ajudar?</span>
+            <select id="f-reason">
+              <option data-i="o1">Quero visitar no sábado</option>
+              <option data-i="o2">Tenho um pedido de oração</option>
+              <option data-i="o3">Desbravadores / Aventureiros</option>
+              <option data-i="o4">Preciso de apoio (ASA / ADRA)</option>
+              <option data-i="o5">Quero ser voluntário</option>
+            </select>
+          </label>
+          <label><span data-i="fm_m">Mensagem (opcional)</span><textarea id="f-msg" data-i-ph="fm_mp" placeholder="Venho com meu marido e dois filhos…"></textarea></label>
+          <button class="btn btn-glow" type="submit" style="align-self:flex-start" data-i="fm_b">Enviar →</button>
+          <div class="ok" id="ok" role="status" data-i="fm_ok">Recebido! (No site final isso vai direto para o WhatsApp/e-mail da igreja.)</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h4>IASD Peterborough</h4><p data-i="ft_1">Igreja Adventista do Sétimo Dia</p></div>
+    <div><h4 data-i="ft_h2">Sábados</h4><p data-i="ft_2">Escola Sabatina 9h30 · Culto 11h00</p></div>
+    <div><h4 data-i="ft_h3">Redes</h4><p><a href="https://www.instagram.com/iasd.peterborough/" target="_blank" rel="noopener">Instagram</a></p></div>
+    <p class="fine" data-i="ft_f">Preview de estrutura. Fotos, horários e endereço serão substituídos pelos reais.</p>
+  </div>
+</footer>
+<div class="note" data-i="note">PREVIEW · cores provisórias</div>
+
+<script>
+const EN={nav1:"About us",nav2:"How we help",nav3:"First visit",h_eye:"Seventh-day Adventist Church · Peterborough",h_title:'There\'s a place <em>waiting for you</em> here.',h_lead:"A family of faith that prays, serves and walks together. Come as you are, in your own time.",h_cta1:"Plan your visit →",h_cta2:"I need prayer",h_sab:"Saturday",h_sab2:"Saturday",h_t1:"Sabbath School 9:30am",h_t2:"Worship 11:00am",ph_hero:"Real photo of worship",ph_a1:"Community photo",ph_a2:"Fellowship lunch photo",q:'"Come to me, all you who are weary…"',a_eye:"About us",a_title:"Ordinary people with a hope too big to keep inside a church.",a_p1:"We are the Peterborough Seventh-day Adventist Church: families from many parts of the world who found a home here. We keep the Sabbath as a day of rest, study the Bible together and believe Jesus is coming soon.",a_p2:"Meanwhile, we roll up our sleeves. Our faith shows up as food on tables that need it, children learning to serve and people who never have to pray alone.",p1:"Biblical faith",p2:"Family",p3:"Health and wellbeing",p4:"Serving the city",hp_eye:"How we can help",hp_title:"What do you or your family need today?",hp_p:"You don't need to be a member to get help. Pick a path and we'll get in touch.",r1_tag:"For everyone",r1_t:"Prayer request",r1_p:"Tell us what's weighing on you. A prayer group will pray for you through the week, in confidence.",r1_go:"Send a request →",r2_tag:"Children and teens",r2_t:"Pathfinders and Adventurers Club",r2_p:"Camping, knots and first aid, nature, music and values. Adventurers ages 4–9, Pathfinders ages 10–15.",r2_go:"Sign up my child →",r3_t:"Humanitarian aid",r3_p:"The Adventist Development and Relief Agency works in emergencies, with refugees and on social projects. You can receive support or volunteer.",r3_go:"I want to help →",r4_t:"Adventist Community Services",r4_p:"Food parcels, clothing and a warm welcome for Peterborough families going through a hard time.",r4_go:"Ask for support →",v_eye:"Your first visit",v_title:"No script, no pressure. Just a Saturday morning well spent.",v_intro:"Here's what your first Sabbath with us usually looks like:",s1_t:"Arrival",s1_p:"A greeter meets you at the door and shows you around, including the children's room.",s2_t:"Sabbath School",s2_p:"Small-group Bible study in a relaxed, conversational setting. Feel free to just listen.",s3_t:"Worship",s3_p:"Music, prayer and a practical message from the Bible. About an hour and a half.",s4_t:"Lunch",s4_p:"Many Sabbaths end with a shared lunch. You're our guest.",f1a:"Dress code?",f1b:"Wear whatever feels comfortable.",f2a:"Language?",f2b:"Portuguese and English.",f3a:"Kids?",f3b:"They have their own programme.",f4a:"Parking?",f4b:"Free on site.",ig_t:"See what a Sabbath with us looks like",ig_b:"Follow on Instagram",t1:"Instagram post",t2:"Worship reel",t3:"Baptism",t4:"Pathfinders",t5:"Community outreach",pl_eye:"Plan your visit",pl_t:"Let us save you a seat.",pl_d1:"When",pl_d1v:"Every Saturday from 9:30am",pl_d2:"Where",pl_d2v:"[Church address], Peterborough",pl_d3:"Contact",ph_map:'Map + "Get directions" button',fm_t:"Tell us a bit about you",fm_s:"We reply within 24 hours.",fm_n:"Name",fm_w:"WhatsApp or email",fm_r:"How can we help?",o1:"I'd like to visit on Saturday",o2:"I have a prayer request",o3:"Pathfinders / Adventurers",o4:"I need support (ACS / ADRA)",o5:"I'd like to volunteer",fm_m:"Message (optional)",fm_mp:"Coming with my husband and two kids…",fm_b:"Send →",fm_ok:"Received! (On the live site this goes straight to the church's WhatsApp/email.)",ft_1:"Seventh-day Adventist Church",ft_h2:"Saturdays",ft_2:"Sabbath School 9:30am · Worship 11:00am",ft_h3:"Social",ft_f:"Structure preview. Photos, times and address will be replaced with the real ones.",note:"PREVIEW · placeholder colours"};
+const PT={};
+document.querySelectorAll("[data-i]").forEach(el=>PT[el.dataset.i]=el.innerHTML);
+document.querySelectorAll("[data-i-ph]").forEach(el=>PT[el.dataset.iPh]=el.placeholder);
+function setLang(l){
+  const d=l==="en"?EN:PT;
+  document.querySelectorAll("[data-i]").forEach(el=>{if(d[el.dataset.i]!=null)el.innerHTML=d[el.dataset.i]});
+  document.querySelectorAll("[data-i-ph]").forEach(el=>{if(d[el.dataset.iPh]!=null)el.placeholder=d[el.dataset.iPh]});
+  document.documentElement.lang=l==="en"?"en":"pt-BR";
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+  try{localStorage.setItem("lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+try{const s=localStorage.getItem("lang");if(s==="en")setLang("en")}catch(e){}
+
+const nav=document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>40),{passive:true});
+
+document.getElementById("visitForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("ok").classList.add("show")});
+
+if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove("pre");io.unobserve(en.target)}}),{threshold:.12});
+  document.querySelectorAll(".rv").forEach(el=>{const r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add("pre");io.observe(el)}});
+}
+</script>
