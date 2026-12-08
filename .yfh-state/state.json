@@ -1,0 +1,20 @@
+{
+  "page_hash": "024fd1e1af8d84a61fb51fd83793dcb0fdac4df916b3904843a63eed0251459c",
+  "last_check": "2026-12-08T13:09:35.672436Z",
+  "consecutive_failures": 0,
+  "sent_alerts": [],
+  "last_news_check": "2026-12-08T13:10:47.503090+00:00",
+  "news_consecutive_failures": 0,
+  "news_baseline": {
+    "pre_registration": "Not open yet. Expected by end of December 2026.",
+    "applications": "Expected from February 2027.",
+    "first_completions": "Expected from April 2027.",
+    "lenders": "No confirmed list yet. To be published before Feb 2027.",
+    "peterborough_developers": "No confirmed participating developers yet. Persimmon/Charles Church building nearby but no YFH link confirmed.",
+    "reimbursement_rules": "Not yet published. To be published before applications open.",
+    "lodger_rules": "Not yet published.",
+    "income_caps": "110k national, 140k London.",
+    "deposit": "2.5% minimum.",
+    "equity_loan": "20% gov equity loan, no interest for 5 years."
+  }
+}
